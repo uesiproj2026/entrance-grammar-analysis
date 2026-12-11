@@ -1,7 +1,6 @@
 import copy
 import json
 import os
-import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -118,7 +117,7 @@ class DatabaseTests(unittest.TestCase):
             self.assertEqual(conn.execute("SELECT count(*) FROM grammar_choice_options").fetchone()[0], 0)
 
     def test_legacy_read_and_upgrade(self):
-        with sqlite3.connect(self.path) as conn:
+        with storage.connect(self.path, mode="rw") as conn:
             conn.execute("INSERT INTO grammar_items (item_id, problem_type) VALUES ('legacy', 'multiple_choice')")
             conn.execute("INSERT INTO grammar_sentences (id, item_id, s_id, text) VALUES (20, 'legacy', 5, 'I walk.')")
             conn.execute("INSERT INTO grammar_choice_questions (id, item_id) VALUES (30, 'legacy')")

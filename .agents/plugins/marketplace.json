@@ -1,0 +1,12 @@
+{
+  "name": "entrance-grammar",
+  "interface": {"displayName": "入試英文法解析"},
+  "plugins": [
+    {
+      "name": "entrance-grammar-analysis",
+      "source": {"source": "local", "path": "./plugin"},
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+      "category": "Education"
+    }
+  ]
+}

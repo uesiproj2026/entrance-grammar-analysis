@@ -1,0 +1,35 @@
+# Private inputs, local databases, and exports
+/db/
+/grammar_json/
+/stock_json/
+/local/
+/exports/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.pdf
+*.jsonl
+*.csv
+*.tsv
+*.zip
+*.sql
+!/grammar_system/schema.sql
+*.json
+!/.agents/plugins/marketplace.json
+!/plugin/plugin.json
+!/plugin/.codex-plugin/plugin.json
+!/plugin/skills/analyze-item/references/schema.json
+!/examples/tense-choice.json
+.env
+.env.*
+secrets.toml
+
+# Local tooling
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,1167 @@
+{
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "source_exam": {
+          "type": "string"
+        },
+        "year": {
+          "type": "string"
+        },
+        "question_number": {
+          "type": "string"
+        },
+        "level_tag": {
+          "type": "string"
+        },
+        "difficulty": {
+          "type": "string"
+        },
+        "grammar_main_topic": {
+          "type": "string"
+        },
+        "grammar_sub_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cefr_level": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note_for_db": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "source_exam",
+        "year",
+        "question_number",
+        "level_tag",
+        "difficulty",
+        "grammar_main_topic",
+        "grammar_sub_topics",
+        "cefr_level",
+        "tags",
+        "note_for_db"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "problem_type": {
+          "type": "string"
+        },
+        "instructions_jp": {
+          "type": "string"
+        },
+        "instructions_en": {
+          "type": "string"
+        },
+        "context_before": {
+          "type": "string"
+        },
+        "context_after": {
+          "type": "string"
+        },
+        "sentence_list": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "s_id": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              },
+              "jp_translation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "s_id",
+              "text",
+              "jp_translation"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "blank_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "blank_id": {
+                "type": "string"
+              },
+              "sentence_id": {
+                "type": "integer"
+              },
+              "position_info": {
+                "type": "object",
+                "properties": {
+                  "char_start": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  },
+                  "char_end": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "char_start",
+                  "char_end"
+                ],
+                "additionalProperties": false
+              },
+              "expected_answer": {
+                "type": "string"
+              },
+              "answer_length_hint": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "blank_id",
+              "sentence_id",
+              "position_info",
+              "expected_answer",
+              "answer_length_hint",
+              "options"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "choice_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "choice_id": {
+                "type": "integer"
+              },
+              "question_text": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "text": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "text"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "correct_labels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "choice_id",
+              "question_text",
+              "options",
+              "correct_labels"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "error_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "error_id": {
+                "type": "integer"
+              },
+              "sentence_id": {
+                "type": "integer"
+              },
+              "error_span_text": {
+                "type": "string"
+              },
+              "correct_span_text": {
+                "type": "string"
+              },
+              "is_multiple_errors": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "error_id",
+              "sentence_id",
+              "error_span_text",
+              "correct_span_text",
+              "is_multiple_errors"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "model_answer": {
+          "type": "object",
+          "properties": {
+            "answer_en": {
+              "type": "string"
+            },
+            "answer_jp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "answer_en",
+            "answer_jp"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "problem_type",
+        "instructions_jp",
+        "instructions_en",
+        "context_before",
+        "context_after",
+        "sentence_list",
+        "blank_items",
+        "choice_items",
+        "error_items",
+        "model_answer"
+      ],
+      "additionalProperties": false
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "grammar_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "gp_id": {
+                "type": "integer"
+              },
+              "label_jp": {
+                "type": "string"
+              },
+              "label_en": {
+                "type": "string"
+              },
+              "rg_tags": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "RG1-1a",
+                    "RG1-1b",
+                    "RG1-1c",
+                    "RG1-1d",
+                    "RG1-1e",
+                    "RG1-2a",
+                    "RG1-2b",
+                    "RG1-2c",
+                    "RG1-2d",
+                    "RG1-2e",
+                    "RG1-3a",
+                    "RG1-3b",
+                    "RG1-3c",
+                    "RG1-3d",
+                    "RG1-3e",
+                    "RG1-4a",
+                    "RG1-4b",
+                    "RG1-4c",
+                    "RG1-4d",
+                    "RG1-4e",
+                    "RG1-5a",
+                    "RG1-5b",
+                    "RG1-5c",
+                    "RG1-5d",
+                    "RG1-5e",
+                    "RG1-6a",
+                    "RG1-6b",
+                    "RG1-6c",
+                    "RG1-6d",
+                    "RG1-6e",
+                    "RG1-7a",
+                    "RG1-7b",
+                    "RG1-7c",
+                    "RG1-7d",
+                    "RG1-7e",
+                    "RG2-1a",
+                    "RG2-1b",
+                    "RG2-1c",
+                    "RG2-1d",
+                    "RG2-1e",
+                    "RG2-2a",
+                    "RG2-2b",
+                    "RG2-2c",
+                    "RG2-2d",
+                    "RG2-2e",
+                    "RG2-3a",
+                    "RG2-3b",
+                    "RG2-3c",
+                    "RG2-3d",
+                    "RG2-3e",
+                    "RG2-4a",
+                    "RG2-4b",
+                    "RG2-4c",
+                    "RG2-4d",
+                    "RG2-4e",
+                    "RG2-5a",
+                    "RG2-5b",
+                    "RG2-5c",
+                    "RG2-5d",
+                    "RG2-5e",
+                    "RG2-6a",
+                    "RG2-6b",
+                    "RG2-6c",
+                    "RG2-6d",
+                    "RG2-6e",
+                    "RG3-1a",
+                    "RG3-1b",
+                    "RG3-1c",
+                    "RG3-1d",
+                    "RG3-1e",
+                    "RG3-1f",
+                    "RG3-2a",
+                    "RG3-2b",
+                    "RG3-2c",
+                    "RG3-2d",
+                    "RG3-2e",
+                    "RG3-3a",
+                    "RG3-3b",
+                    "RG3-3c",
+                    "RG3-3d",
+                    "RG3-3e",
+                    "RG3-4a",
+                    "RG3-4b",
+                    "RG3-4c",
+                    "RG3-4d",
+                    "RG3-4e",
+                    "RG3-5a",
+                    "RG3-5b",
+                    "RG3-5c",
+                    "RG3-5d",
+                    "RG3-5e",
+                    "RG4-1a",
+                    "RG4-1b",
+                    "RG4-1c",
+                    "RG4-1d",
+                    "RG4-1e",
+                    "RG4-2a",
+                    "RG4-2b",
+                    "RG4-2c",
+                    "RG4-2d",
+                    "RG4-2e",
+                    "RG4-3a",
+                    "RG4-3b",
+                    "RG4-3c",
+                    "RG4-3d",
+                    "RG4-3e",
+                    "RG4-4a",
+                    "RG4-4b",
+                    "RG4-4c",
+                    "RG4-4d",
+                    "RG4-4e",
+                    "RG4-4f",
+                    "RG4-5a",
+                    "RG4-5b",
+                    "RG4-5c",
+                    "RG4-5d",
+                    "RG4-5e",
+                    "RG4-6a",
+                    "RG4-6b",
+                    "RG4-6c",
+                    "RG4-6d",
+                    "RG4-6e",
+                    "RG5-1a",
+                    "RG5-1b",
+                    "RG5-1c",
+                    "RG5-1d",
+                    "RG5-1e",
+                    "RG5-2a",
+                    "RG5-2b",
+                    "RG5-2c",
+                    "RG5-2d",
+                    "RG5-2e",
+                    "RG5-3a",
+                    "RG5-3b",
+                    "RG5-3c",
+                    "RG5-3d",
+                    "RG5-3e",
+                    "RG5-4a",
+                    "RG5-4b",
+                    "RG5-4c",
+                    "RG5-4d",
+                    "RG5-4e",
+                    "RG5-5a",
+                    "RG5-5b",
+                    "RG5-5c",
+                    "RG5-5d",
+                    "RG5-5e",
+                    "RG5-6a",
+                    "RG5-6b",
+                    "RG5-6c",
+                    "RG5-6d",
+                    "RG5-6e",
+                    "RG6-1a",
+                    "RG6-1b",
+                    "RG6-1c",
+                    "RG6-1d",
+                    "RG6-1e",
+                    "RG6-2a",
+                    "RG6-2b",
+                    "RG6-2c",
+                    "RG6-2d",
+                    "RG6-2e",
+                    "RG6-3a",
+                    "RG6-3b",
+                    "RG6-3c",
+                    "RG6-3d",
+                    "RG6-3e",
+                    "RG6-4a",
+                    "RG6-4b",
+                    "RG6-4c",
+                    "RG6-4d",
+                    "RG6-4e",
+                    "RG7-10a",
+                    "RG7-10b",
+                    "RG7-10c",
+                    "RG7-10d",
+                    "RG7-10e",
+                    "RG7-11a",
+                    "RG7-11b",
+                    "RG7-11c",
+                    "RG7-11d",
+                    "RG7-11e",
+                    "RG7-12a",
+                    "RG7-12b",
+                    "RG7-12c",
+                    "RG7-12d",
+                    "RG7-12e",
+                    "RG7-13a",
+                    "RG7-13b",
+                    "RG7-13c",
+                    "RG7-13d",
+                    "RG7-13e",
+                    "RG7-1a",
+                    "RG7-1b",
+                    "RG7-1c",
+                    "RG7-1d",
+                    "RG7-1e",
+                    "RG7-2a",
+                    "RG7-2b",
+                    "RG7-2c",
+                    "RG7-2d",
+                    "RG7-2e",
+                    "RG7-3a",
+                    "RG7-3b",
+                    "RG7-3c",
+                    "RG7-3d",
+                    "RG7-3e",
+                    "RG7-4a",
+                    "RG7-4b",
+                    "RG7-4c",
+                    "RG7-4d",
+                    "RG7-4e",
+                    "RG7-5a",
+                    "RG7-5b",
+                    "RG7-5c",
+                    "RG7-5d",
+                    "RG7-5e",
+                    "RG7-6a",
+                    "RG7-6b",
+                    "RG7-6c",
+                    "RG7-6d",
+                    "RG7-6e",
+                    "RG7-7a",
+                    "RG7-7b",
+                    "RG7-7c",
+                    "RG7-7d",
+                    "RG7-7e",
+                    "RG7-8a",
+                    "RG7-8b",
+                    "RG7-8c",
+                    "RG7-8d",
+                    "RG7-8e",
+                    "RG7-9a",
+                    "RG7-9b",
+                    "RG7-9c",
+                    "RG7-9d",
+                    "RG7-9e",
+                    "RG8-10a",
+                    "RG8-10b",
+                    "RG8-10c",
+                    "RG8-10d",
+                    "RG8-10e",
+                    "RG8-11a",
+                    "RG8-11b",
+                    "RG8-11c",
+                    "RG8-11d",
+                    "RG8-11e",
+                    "RG8-12a",
+                    "RG8-12b",
+                    "RG8-12c",
+                    "RG8-12d",
+                    "RG8-12e",
+                    "RG8-13a",
+                    "RG8-13b",
+                    "RG8-13c",
+                    "RG8-13d",
+                    "RG8-13e",
+                    "RG8-14a",
+                    "RG8-14b",
+                    "RG8-14c",
+                    "RG8-14d",
+                    "RG8-14e",
+                    "RG8-15a",
+                    "RG8-15b",
+                    "RG8-15c",
+                    "RG8-15d",
+                    "RG8-15e",
+                    "RG8-16a",
+                    "RG8-16b",
+                    "RG8-16c",
+                    "RG8-16d",
+                    "RG8-16e",
+                    "RG8-1a",
+                    "RG8-1b",
+                    "RG8-1c",
+                    "RG8-1d",
+                    "RG8-1e",
+                    "RG8-2a",
+                    "RG8-2b",
+                    "RG8-2c",
+                    "RG8-2d",
+                    "RG8-2e",
+                    "RG8-3a",
+                    "RG8-3b",
+                    "RG8-3c",
+                    "RG8-3d",
+                    "RG8-3e",
+                    "RG8-4a",
+                    "RG8-4b",
+                    "RG8-4c",
+                    "RG8-4d",
+                    "RG8-4e",
+                    "RG8-5a",
+                    "RG8-5b",
+                    "RG8-5c",
+                    "RG8-5d",
+                    "RG8-5e",
+                    "RG8-6a",
+                    "RG8-6b",
+                    "RG8-6c",
+                    "RG8-6d",
+                    "RG8-6e",
+                    "RG8-7a",
+                    "RG8-7b",
+                    "RG8-7c",
+                    "RG8-7d",
+                    "RG8-7e",
+                    "RG8-8a",
+                    "RG8-8b",
+                    "RG8-8c",
+                    "RG8-8d",
+                    "RG8-8e",
+                    "RG8-9a",
+                    "RG8-9b",
+                    "RG8-9c",
+                    "RG8-9d",
+                    "RG8-9e",
+                    "RG9-1a",
+                    "RG9-1b",
+                    "RG9-1c",
+                    "RG9-1d",
+                    "RG9-1e",
+                    "RG9-2a",
+                    "RG9-2b",
+                    "RG9-2c",
+                    "RG9-2d",
+                    "RG9-2e",
+                    "RG9-3a",
+                    "RG9-3b",
+                    "RG9-3c",
+                    "RG9-3d",
+                    "RG9-3e",
+                    "RG9-4a",
+                    "RG9-4b",
+                    "RG9-4c",
+                    "RG9-4d",
+                    "RG9-4e",
+                    "RG9-5a",
+                    "RG9-5b",
+                    "RG9-5c",
+                    "RG9-5d",
+                    "RG9-5e",
+                    "RG9-6a",
+                    "RG9-6b",
+                    "RG9-6c",
+                    "RG9-6d",
+                    "RG9-6e"
+                  ]
+                }
+              },
+              "focus_expression": {
+                "type": "object",
+                "properties": {
+                  "sentence_id": {
+                    "type": "integer"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "token_range": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "maxItems": 2,
+                    "anyOf": [
+                      {
+                        "maxItems": 0
+                      },
+                      {
+                        "minItems": 2
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "sentence_id",
+                  "text",
+                  "token_range"
+                ],
+                "additionalProperties": false
+              },
+              "explanation_jp": {
+                "type": "string"
+              },
+              "explanation_en": {
+                "type": "string"
+              },
+              "typical_errors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "related_grammar_points": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              }
+            },
+            "required": [
+              "gp_id",
+              "label_jp",
+              "label_en",
+              "rg_tags",
+              "focus_expression",
+              "explanation_jp",
+              "explanation_en",
+              "typical_errors",
+              "related_grammar_points"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sentence_analysis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sentence_id": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              },
+              "clause_structure": {
+                "type": "string"
+              },
+              "rg_sentence_tags": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "RG1-1a",
+                    "RG1-1b",
+                    "RG1-1c",
+                    "RG1-1d",
+                    "RG1-1e",
+                    "RG1-2a",
+                    "RG1-2b",
+                    "RG1-2c",
+                    "RG1-2d",
+                    "RG1-2e",
+                    "RG1-3a",
+                    "RG1-3b",
+                    "RG1-3c",
+                    "RG1-3d",
+                    "RG1-3e",
+                    "RG1-4a",
+                    "RG1-4b",
+                    "RG1-4c",
+                    "RG1-4d",
+                    "RG1-4e",
+                    "RG1-5a",
+                    "RG1-5b",
+                    "RG1-5c",
+                    "RG1-5d",
+                    "RG1-5e",
+                    "RG1-6a",
+                    "RG1-6b",
+                    "RG1-6c",
+                    "RG1-6d",
+                    "RG1-6e",
+                    "RG1-7a",
+                    "RG1-7b",
+                    "RG1-7c",
+                    "RG1-7d",
+                    "RG1-7e",
+                    "RG2-1a",
+                    "RG2-1b",
+                    "RG2-1c",
+                    "RG2-1d",
+                    "RG2-1e",
+                    "RG2-2a",
+                    "RG2-2b",
+                    "RG2-2c",
+                    "RG2-2d",
+                    "RG2-2e",
+                    "RG2-3a",
+                    "RG2-3b",
+                    "RG2-3c",
+                    "RG2-3d",
+                    "RG2-3e",
+                    "RG2-4a",
+                    "RG2-4b",
+                    "RG2-4c",
+                    "RG2-4d",
+                    "RG2-4e",
+                    "RG2-5a",
+                    "RG2-5b",
+                    "RG2-5c",
+                    "RG2-5d",
+                    "RG2-5e",
+                    "RG2-6a",
+                    "RG2-6b",
+                    "RG2-6c",
+                    "RG2-6d",
+                    "RG2-6e",
+                    "RG3-1a",
+                    "RG3-1b",
+                    "RG3-1c",
+                    "RG3-1d",
+                    "RG3-1e",
+                    "RG3-1f",
+                    "RG3-2a",
+                    "RG3-2b",
+                    "RG3-2c",
+                    "RG3-2d",
+                    "RG3-2e",
+                    "RG3-3a",
+                    "RG3-3b",
+                    "RG3-3c",
+                    "RG3-3d",
+                    "RG3-3e",
+                    "RG3-4a",
+                    "RG3-4b",
+                    "RG3-4c",
+                    "RG3-4d",
+                    "RG3-4e",
+                    "RG3-5a",
+                    "RG3-5b",
+                    "RG3-5c",
+                    "RG3-5d",
+                    "RG3-5e",
+                    "RG4-1a",
+                    "RG4-1b",
+                    "RG4-1c",
+                    "RG4-1d",
+                    "RG4-1e",
+                    "RG4-2a",
+                    "RG4-2b",
+                    "RG4-2c",
+                    "RG4-2d",
+                    "RG4-2e",
+                    "RG4-3a",
+                    "RG4-3b",
+                    "RG4-3c",
+                    "RG4-3d",
+                    "RG4-3e",
+                    "RG4-4a",
+                    "RG4-4b",
+                    "RG4-4c",
+                    "RG4-4d",
+                    "RG4-4e",
+                    "RG4-4f",
+                    "RG4-5a",
+                    "RG4-5b",
+                    "RG4-5c",
+                    "RG4-5d",
+                    "RG4-5e",
+                    "RG4-6a",
+                    "RG4-6b",
+                    "RG4-6c",
+                    "RG4-6d",
+                    "RG4-6e",
+                    "RG5-1a",
+                    "RG5-1b",
+                    "RG5-1c",
+                    "RG5-1d",
+                    "RG5-1e",
+                    "RG5-2a",
+                    "RG5-2b",
+                    "RG5-2c",
+                    "RG5-2d",
+                    "RG5-2e",
+                    "RG5-3a",
+                    "RG5-3b",
+                    "RG5-3c",
+                    "RG5-3d",
+                    "RG5-3e",
+                    "RG5-4a",
+                    "RG5-4b",
+                    "RG5-4c",
+                    "RG5-4d",
+                    "RG5-4e",
+                    "RG5-5a",
+                    "RG5-5b",
+                    "RG5-5c",
+                    "RG5-5d",
+                    "RG5-5e",
+                    "RG5-6a",
+                    "RG5-6b",
+                    "RG5-6c",
+                    "RG5-6d",
+                    "RG5-6e",
+                    "RG6-1a",
+                    "RG6-1b",
+                    "RG6-1c",
+                    "RG6-1d",
+                    "RG6-1e",
+                    "RG6-2a",
+                    "RG6-2b",
+                    "RG6-2c",
+                    "RG6-2d",
+                    "RG6-2e",
+                    "RG6-3a",
+                    "RG6-3b",
+                    "RG6-3c",
+                    "RG6-3d",
+                    "RG6-3e",
+                    "RG6-4a",
+                    "RG6-4b",
+                    "RG6-4c",
+                    "RG6-4d",
+                    "RG6-4e",
+                    "RG7-10a",
+                    "RG7-10b",
+                    "RG7-10c",
+                    "RG7-10d",
+                    "RG7-10e",
+                    "RG7-11a",
+                    "RG7-11b",
+                    "RG7-11c",
+                    "RG7-11d",
+                    "RG7-11e",
+                    "RG7-12a",
+                    "RG7-12b",
+                    "RG7-12c",
+                    "RG7-12d",
+                    "RG7-12e",
+                    "RG7-13a",
+                    "RG7-13b",
+                    "RG7-13c",
+                    "RG7-13d",
+                    "RG7-13e",
+                    "RG7-1a",
+                    "RG7-1b",
+                    "RG7-1c",
+                    "RG7-1d",
+                    "RG7-1e",
+                    "RG7-2a",
+                    "RG7-2b",
+                    "RG7-2c",
+                    "RG7-2d",
+                    "RG7-2e",
+                    "RG7-3a",
+                    "RG7-3b",
+                    "RG7-3c",
+                    "RG7-3d",
+                    "RG7-3e",
+                    "RG7-4a",
+                    "RG7-4b",
+                    "RG7-4c",
+                    "RG7-4d",
+                    "RG7-4e",
+                    "RG7-5a",
+                    "RG7-5b",
+                    "RG7-5c",
+                    "RG7-5d",
+                    "RG7-5e",
+                    "RG7-6a",
+                    "RG7-6b",
+                    "RG7-6c",
+                    "RG7-6d",
+                    "RG7-6e",
+                    "RG7-7a",
+                    "RG7-7b",
+                    "RG7-7c",
+                    "RG7-7d",
+                    "RG7-7e",
+                    "RG7-8a",
+                    "RG7-8b",
+                    "RG7-8c",
+                    "RG7-8d",
+                    "RG7-8e",
+                    "RG7-9a",
+                    "RG7-9b",
+                    "RG7-9c",
+                    "RG7-9d",
+                    "RG7-9e",
+                    "RG8-10a",
+                    "RG8-10b",
+                    "RG8-10c",
+                    "RG8-10d",
+                    "RG8-10e",
+                    "RG8-11a",
+                    "RG8-11b",
+                    "RG8-11c",
+                    "RG8-11d",
+                    "RG8-11e",
+                    "RG8-12a",
+                    "RG8-12b",
+                    "RG8-12c",
+                    "RG8-12d",
+                    "RG8-12e",
+                    "RG8-13a",
+                    "RG8-13b",
+                    "RG8-13c",
+                    "RG8-13d",
+                    "RG8-13e",
+                    "RG8-14a",
+                    "RG8-14b",
+                    "RG8-14c",
+                    "RG8-14d",
+                    "RG8-14e",
+                    "RG8-15a",
+                    "RG8-15b",
+                    "RG8-15c",
+                    "RG8-15d",
+                    "RG8-15e",
+                    "RG8-16a",
+                    "RG8-16b",
+                    "RG8-16c",
+                    "RG8-16d",
+                    "RG8-16e",
+                    "RG8-1a",
+                    "RG8-1b",
+                    "RG8-1c",
+                    "RG8-1d",
+                    "RG8-1e",
+                    "RG8-2a",
+                    "RG8-2b",
+                    "RG8-2c",
+                    "RG8-2d",
+                    "RG8-2e",
+                    "RG8-3a",
+                    "RG8-3b",
+                    "RG8-3c",
+                    "RG8-3d",
+                    "RG8-3e",
+                    "RG8-4a",
+                    "RG8-4b",
+                    "RG8-4c",
+                    "RG8-4d",
+                    "RG8-4e",
+                    "RG8-5a",
+                    "RG8-5b",
+                    "RG8-5c",
+                    "RG8-5d",
+                    "RG8-5e",
+                    "RG8-6a",
+                    "RG8-6b",
+                    "RG8-6c",
+                    "RG8-6d",
+                    "RG8-6e",
+                    "RG8-7a",
+                    "RG8-7b",
+                    "RG8-7c",
+                    "RG8-7d",
+                    "RG8-7e",
+                    "RG8-8a",
+                    "RG8-8b",
+                    "RG8-8c",
+                    "RG8-8d",
+                    "RG8-8e",
+                    "RG8-9a",
+                    "RG8-9b",
+                    "RG8-9c",
+                    "RG8-9d",
+                    "RG8-9e",
+                    "RG9-1a",
+                    "RG9-1b",
+                    "RG9-1c",
+                    "RG9-1d",
+                    "RG9-1e",
+                    "RG9-2a",
+                    "RG9-2b",
+                    "RG9-2c",
+                    "RG9-2d",
+                    "RG9-2e",
+                    "RG9-3a",
+                    "RG9-3b",
+                    "RG9-3c",
+                    "RG9-3d",
+                    "RG9-3e",
+                    "RG9-4a",
+                    "RG9-4b",
+                    "RG9-4c",
+                    "RG9-4d",
+                    "RG9-4e",
+                    "RG9-5a",
+                    "RG9-5b",
+                    "RG9-5c",
+                    "RG9-5d",
+                    "RG9-5e",
+                    "RG9-6a",
+                    "RG9-6b",
+                    "RG9-6c",
+                    "RG9-6d",
+                    "RG9-6e"
+                  ]
+                }
+              },
+              "notes_jp": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sentence_id",
+              "text",
+              "clause_structure",
+              "rg_sentence_tags",
+              "notes_jp"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "answer_analysis": {
+          "type": "object",
+          "properties": {
+            "correct_answer_summary_jp": {
+              "type": "string"
+            },
+            "correct_answer_summary_en": {
+              "type": "string"
+            },
+            "why_other_choices_wrong_jp": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "difficulty_reason_jp": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "correct_answer_summary_jp",
+            "correct_answer_summary_en",
+            "why_other_choices_wrong_jp",
+            "difficulty_reason_jp"
+          ],
+          "additionalProperties": false
+        },
+        "teaching_notes": {
+          "type": "object",
+          "properties": {
+            "instructional_focus_jp": {
+              "type": "string"
+            },
+            "recommended_step_jp": {
+              "type": "string"
+            },
+            "follow_up_questions_jp": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "instructional_focus_jp",
+            "recommended_step_jp",
+            "follow_up_questions_jp"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "grammar_points",
+        "sentence_analysis",
+        "answer_analysis",
+        "teaching_notes"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "meta",
+    "question",
+    "analysis"
+  ],
+  "additionalProperties": false
+}

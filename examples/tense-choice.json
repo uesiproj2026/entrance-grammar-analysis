@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "item_id": "DEMO_TENSE_01",
+    "source_exam": "動作確認用の自作問題",
+    "year": "",
+    "question_number": "1",
+    "level_tag": "",
+    "difficulty": "",
+    "grammar_main_topic": "時制",
+    "grammar_sub_topics": ["過去の時点"],
+    "cefr_level": "",
+    "tags": ["時制", "自作例"],
+    "note_for_db": "設問・解答・解説はこのリポジトリ用に作成した。"
+  },
+  "question": {
+    "problem_type": "multiple_choice",
+    "instructions_jp": "文の空所に入る語として最も適切なものを選びなさい。",
+    "instructions_en": "",
+    "context_before": "",
+    "context_after": "",
+    "sentence_list": [
+      {"s_id": 3, "text": "Mina (   ) a paper lantern yesterday.", "jp_translation": "ミナは昨日、紙のランタンを作った。"}
+    ],
+    "blank_items": [],
+    "choice_items": [
+      {
+        "choice_id": 5,
+        "question_text": "(   )",
+        "options": [
+          {"label": "A", "text": "makes"},
+          {"label": "B", "text": "made"},
+          {"label": "C", "text": "will make"}
+        ],
+        "correct_labels": ["B"]
+      }
+    ],
+    "error_items": [],
+    "model_answer": {"answer_en": "Mina made a paper lantern yesterday.", "answer_jp": ""}
+  },
+  "analysis": {
+    "grammar_points": [
+      {
+        "gp_id": 11,
+        "label_jp": "過去の時を表す副詞と過去形",
+        "label_en": "Simple past",
+        "rg_tags": [],
+        "focus_expression": {"sentence_id": 3, "text": "yesterday", "token_range": []},
+        "explanation_jp": "yesterday が作るという出来事を昨日に位置づけているので、動詞 make を過去形 made にする。",
+        "explanation_en": "",
+        "typical_errors": ["主語が三人称単数であることだけを見て現在形を選ぶ。"],
+        "related_grammar_points": []
+      }
+    ],
+    "sentence_analysis": [
+      {
+        "sentence_id": 3,
+        "text": "Mina (   ) a paper lantern yesterday.",
+        "clause_structure": "主語 + 動詞 + 目的語 + 時を表す副詞",
+        "rg_sentence_tags": [],
+        "notes_jp": "yesterday は lantern の説明ではなく、作った時を表す。"
+      }
+    ],
+    "answer_analysis": {
+      "correct_answer_summary_jp": "yesterday に対応する過去形は made。",
+      "correct_answer_summary_en": "",
+      "why_other_choices_wrong_jp": [
+        "A：makes は現在形。昨日の一回の出来事を表せない。",
+        "C：will make は未来を表すため、昨日と時間が合わない。"
+      ],
+      "difficulty_reason_jp": "時を表す副詞を見つければ時制を決められる。"
+    },
+    "teaching_notes": {
+      "instructional_focus_jp": "主語を見たら次に時を表す語を探す。",
+      "recommended_step_jp": "yesterday に印を付け、選択肢を時制で分類する。",
+      "follow_up_questions_jp": ["yesterday を tomorrow に替えると、どの選択肢になりますか。"]
+    }
+  }
+}

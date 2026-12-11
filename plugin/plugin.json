@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "entrance-grammar-analysis",
+  "version": "0.1.0",
+  "description": "入試英文法・英作文を統一JSONに変換し、ローカルDBで検証・管理する",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "入試英文法解析システム",
+        "shortDescription": "入試英文法・英作文の統一JSON作成",
+        "defaultPrompt": [
+          "指定範囲の問題を、小問ごとに解析して統一JSONに変換してください。"
+        ]
+      }
+    }
+  }
+}

@@ -55,3 +55,9 @@ uv run --locked python -m unittest discover -s tests -v
 ```
 
 ローカルGitから新規のGitHubリポジトリを作成する手順は、[GitHub Docs](https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github?platform=mac) を参照してください。
+
+## ライセンス
+
+本リポジトリのアプリ、CLI、同梱プラグインとスキル、互換スキーマ、テスト、`examples/` の自作サンプルは [MIT License](LICENSE) で提供します。
+
+利用者が取り込む入試過去問、第三者の資料、既存のデータベースや解析JSONなどに、このライセンスによる利用許諾は及びません。取り込んだ素材を出力に含める場合も、元の素材に適用される条件に従ってください。
